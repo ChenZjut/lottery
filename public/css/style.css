@@ -1,0 +1,619 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(107, 207, 127, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 60% 60%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        linear-gradient(135deg, #ff6b6b 0%, #ff8e53 25%, #ffd93d 50%, #6bcf7f 75%, #4d96ff 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* 动态背景动画 */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 添加喜庆的装饰元素 */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path fill="%23FFD93D" d="M50 5L60 40H95L65 60L75 95L50 75L25 95L35 60L5 40H40Z"/></svg>'),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80" opacity="0.08"><circle fill="%23FF6B6B" cx="50" cy="50" r="40"/></svg>'),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="60" height="60" opacity="0.1"><polygon fill="%234D96FF" points="50,5 60,40 95,40 65,60 75,95 50,75 25,95 35,60 5,40 40,40"/></svg>');
+    background-position: 10% 20%, 80% 70%, 30% 80%, 70% 30%;
+    background-repeat: no-repeat;
+    z-index: -1;
+    animation: float 25s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-30px) rotate(360deg); }
+}
+
+/* 添加喜庆的飘带效果 */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.1) 10px,
+            rgba(255, 255, 255, 0.1) 20px
+        );
+    z-index: -1;
+    opacity: 0.3;
+}
+
+#container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.2));
+}
+
+/* 角落按钮容器 */
+#cornerButtons {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+/* 角落按钮通用样式 */
+.corner-btn {
+    background: linear-gradient(145deg, #6c757d, #495057) !important;
+    opacity: 0.7;
+    padding: 12px 20px !important;
+    font-size: 16px !important;
+    border-radius: 25px !important;
+    width: 120px;
+}
+
+.corner-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px) scale(1.02);
+    background: linear-gradient(145deg, #5a6268, #495057) !important;
+}
+
+/* 控制面板调整（移除重置和导出按钮） */
+#controlPanel {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    padding: 20px 35px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.control-btn {
+    padding: 18px 35px;
+    background: linear-gradient(145deg, #FF6B6B, #FF8E53);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 
+        0 6px 20px rgba(255, 107, 107, 0.4),
+        0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.6s;
+}
+
+.control-btn:hover::before {
+    left: 100%;
+}
+
+.control-btn:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 
+        0 12px 25px rgba(255, 107, 107, 0.6),
+        0 6px 10px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(145deg, #FF8E53, #FF6B6B);
+}
+
+.control-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.control-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+#resultPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#resultPanel.hidden {
+    display: none;
+}
+
+#resultContent {
+    background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 50px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 3px solid gold;
+    position: relative;
+    overflow: hidden;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#resultContent::before {
+    content: "✨";
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    font-size: 120px;
+    opacity: 0.3;
+    transform: rotate(-15deg);
+    animation: twinkle 3s infinite;
+}
+
+#resultContent::after {
+    content: "🎉";
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    font-size: 120px;
+    opacity: 0.3;
+    transform: rotate(15deg);
+    animation: twinkle 3s infinite 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+#resultContent h2 {
+    color: gold;
+    margin-bottom: 25px;
+    font-size: 42px;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+    position: relative;
+    z-index: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#prizeImage {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 25px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+    animation: floatUp 3s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+#prizeName {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(45deg, #FFD93D, #6BCF7F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#musicControl {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+}
+
+#musicBtn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 28px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#musicBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 奖品卡片样式 */
+/* 奖品卡片样式 - 增强版 */
+.prize-card {
+    width: 140px;
+    height: 170px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    color: white;
+    font-family: Arial, sans-serif;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    /* 添加3D变换以支持更好的放大效果 */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.prize-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: 0.6s;
+}
+
+.prize-card:hover::before {
+    transform: translateX(100%);
+}
+
+/* 鼠标悬停时的放大效果 */
+.prize-card:hover {
+    transform: scale(3.5) rotate(2deg) translateZ(50px);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 215, 0, 0.4),
+        0 0 50px rgba(255, 107, 107, 0.3);
+    z-index: 1000 !important;
+    /* 确保放大后的卡片在最前面 */
+    position: relative;
+}
+
+/* 确保放大后的卡片内容也相应调整 */
+.prize-card:hover .prize-image {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.prize-card:hover .prize-name {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.prize-card:hover .prize-count {
+    font-size: 13px;
+    opacity: 1;
+}
+
+/* 添加卡片内容的独立类名以便更好地控制 */
+.prize-image {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 28px;
+    transition: all 0.3s ease;
+}
+
+.prize-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    padding: 0 8px;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.prize-count {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* 为放大的卡片添加背景遮罩，提高可读性 */
+.prize-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(102, 126, 234, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 20px;
+    z-index: -1;
+}
+
+.prize-card:hover::after {
+    opacity: 1;
+}
+
+/* 确保其他卡片在某个卡片放大时稍微降低透明度 */
+.prize-card.other-card-dim {
+    opacity: 0.4;
+    filter: blur(1px);
+}
+
+/* 响应式设计中的放大调整 */
+@media (max-width: 768px) {
+    .prize-card:hover {
+        transform: scale(2.2) rotate(2deg) translateZ(30px);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 标题样式 */
+#title {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 20px 40px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+#title h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #FFD93D, #FF6B6B, #4D96FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    50% { text-shadow: 0 0 20px rgba(255, 107, 107, 0.7), 0 0 30px rgba(77, 150, 255, 0.5); }
+}
+
+#title p {
+    font-size: 20px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* 响应式设计调整 */
+@media (max-width: 768px) {
+    #controlPanel {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 25px;
+        border-radius: 25px;
+        bottom: 20px;
+        width: 90%;
+    }
+    
+    #cornerButtons {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 15px;
+        width: 100%;
+    }
+    
+    .corner-btn {
+        width: auto;
+        flex: 1;
+    }
+}
+    
+    .control-btn {
+        padding: 15px 25px;
+        font-size: 18px;
+    }
+    
+    #title {
+        width: 90%;
+        padding: 15px 20px;
+    }
+    
+    #title h1 {
+        font-size: 36px;
+    }
+    
+    #title p {
+        font-size: 16px;
+    }
+    
+    #resultContent {
+        padding: 30px;
+    }
+    
+    #resultContent h2 {
+        font-size: 32px;
+    }
+    
+    #prizeImage {
+        width: 180px;
+        height: 180px;
+        font-size: 50px;
+    }
+    
+    #prizeName {
+        font-size: 26px;
+    }
+    
+    .prize-card {
+        width: 120px;
+        height: 150px;
+    }
+}
+
+/* 加载动画 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulsing {
+    animation: pulse 1s infinite;
+}
+
+/* 添加喜庆的闪烁灯光效果 */
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.light {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: gold;
+    box-shadow: 0 0 10px 2px gold;
+    animation: twinkleLight 3s infinite;
+}
+
+@keyframes twinkleLight {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
